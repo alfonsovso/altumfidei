@@ -8,42 +8,190 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Altum Fidei — sacred / Vatican palette.
+ * Light: Carrara marble and parchment, sepia ink, pontifical gold, lapis and cardinal accents.
+ * Dark: Sistine lapis night, parchment ink, burnished gold.
+ * (Token names "camel" are kept for compatibility: they hold the gold.)
+ */
+:root {
+    --af-bg: #fbf8f1;
+    --af-surface: #ffffff;
+    --af-sand: #f3ecdc;
+    --af-line: #e5d9bf;
+    --af-ink: #22190f;
+    --af-muted: #6d5f4b;
+    --af-accent: #b08d3c;
+    --af-accent-strong: #8a6a1f;
+    --af-deep: #1c2744;
+    --af-on-deep: #f6eedc;
+    --af-crimson: #7a1e23;
+}
+
+.dark {
+    --af-bg: #0d1220;
+    --af-surface: #131a2d;
+    --af-sand: #19213a;
+    --af-line: #2a3352;
+    --af-ink: #f2e9d6;
+    --af-muted: #b3a88f;
+    --af-accent: #d4af62;
+    --af-accent-strong: #e6c886;
+    --af-deep: #080c17;
+    --af-on-deep: #f2e9d6;
+    --af-crimson: #b0454b;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'EB Garamond', 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-serif: 'Cormorant Garamond', 'EB Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+    --font-display: 'Cinzel', 'Trajan Pro', 'Cormorant Garamond', ui-serif, serif;
+    --color-crimson: var(--af-crimson);
 
-    --color-zinc-50: #fafafa;
-    --color-zinc-100: #f5f5f5;
-    --color-zinc-200: #e5e5e5;
-    --color-zinc-300: #d4d4d4;
-    --color-zinc-400: #a3a3a3;
-    --color-zinc-500: #737373;
-    --color-zinc-600: #525252;
-    --color-zinc-700: #404040;
-    --color-zinc-800: #262626;
-    --color-zinc-900: #171717;
-    --color-zinc-950: #0a0a0a;
+    --color-paper: var(--af-bg);
+    --color-surface: var(--af-surface);
+    --color-sand: var(--af-sand);
+    --color-line: var(--af-line);
+    --color-ink: var(--af-ink);
+    --color-muted: var(--af-muted);
+    --color-camel: var(--af-accent);
+    --color-camel-strong: var(--af-accent-strong);
+    --color-deep: var(--af-deep);
+    --color-on-deep: var(--af-on-deep);
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    --color-zinc-50: #fbf8f1;
+    --color-zinc-100: #f3ecdc;
+    --color-zinc-200: #e5d9bf;
+    --color-zinc-300: #cfc0a0;
+    --color-zinc-400: #a8997b;
+    --color-zinc-500: #7f7259;
+    --color-zinc-600: #5f5442;
+    --color-zinc-700: #2a3352;
+    --color-zinc-800: #19213a;
+    --color-zinc-900: #131a2d;
+    --color-zinc-950: #0d1220;
+
+    --color-accent: #8a6a1f;
+    --color-accent-content: #8a6a1f;
+    --color-accent-foreground: #ffffff;
+
+    --tracking-luxe: 0.24em;
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: #d4af62;
+        --color-accent-content: #d4af62;
+        --color-accent-foreground: #0d1220;
     }
 }
 
 @layer base {
-
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--color-line, currentColor);
+    }
+
+    html {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Faint marble veining / candle-light glow on the page background. */
+    body {
+        background-image:
+            radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--af-accent) 10%, transparent), transparent 70%),
+            radial-gradient(ellipse 60% 40% at 100% 100%, color-mix(in oklab, var(--af-deep) 5%, transparent), transparent 70%);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background: var(--af-accent);
+        color: var(--af-surface);
+    }
+}
+
+@layer components {
+    .eyebrow {
+        @apply font-display text-[0.7rem] font-medium uppercase tracking-luxe text-camel-strong;
+    }
+
+    /* Roman inscriptional capitals */
+    .display {
+        @apply font-display font-normal leading-[1.12] tracking-[0.06em] text-ink;
+    }
+
+    .btn-luxe {
+        @apply inline-flex items-center justify-center gap-3 border border-camel px-8 py-3.5 font-display text-[0.72rem] uppercase tracking-luxe text-camel-strong transition-colors duration-500 hover:bg-camel hover:text-surface;
+    }
+
+    .btn-luxe-solid {
+        @apply inline-flex items-center justify-center gap-3 border border-camel bg-camel px-8 py-3.5 font-display text-[0.72rem] uppercase tracking-luxe text-surface shadow-[0_8px_30px_-12px_var(--af-accent)] transition-colors duration-500 hover:bg-transparent hover:text-camel-strong;
+    }
+
+    .link-luxe {
+        @apply relative inline-block font-display text-[0.7rem] uppercase tracking-luxe text-ink after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-camel after:transition-transform after:duration-500 hover:text-camel-strong hover:after:scale-x-100;
+    }
+
+    /* Gilded frame with an inner hairline, like an altarpiece panel. */
+    .frame-gilt {
+        @apply relative border border-camel/50 bg-surface;
+        box-shadow: inset 0 0 0 6px var(--af-surface), inset 0 0 0 7px color-mix(in oklab, var(--af-accent) 35%, transparent);
+    }
+
+    /* Romanesque arch top */
+    .arch {
+        border-top-left-radius: 999px 420px;
+        border-top-right-radius: 999px 420px;
+    }
+
+    /* Rays of glory behind a cross or title */
+    .glory {
+        background-image:
+            radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--af-accent) 28%, transparent) 0, transparent 55%),
+            repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in oklab, var(--af-accent) 14%, transparent) 0deg 3deg, transparent 3deg 12deg);
+        mask-image: radial-gradient(circle at 50% 50%, #000 0, #000 30%, transparent 68%);
+    }
+
+    .hairline {
+        @apply h-px w-full bg-line;
+    }
+
+    .prose-luxe {
+        @apply font-serif text-xl leading-relaxed text-ink/90;
+    }
+
+    .prose-luxe p {
+        @apply mb-6;
+    }
+
+    .prose-luxe h2,
+    .prose-luxe h3 {
+        @apply mt-10 mb-4 font-serif text-3xl font-normal text-ink;
+    }
+
+    .prose-luxe a {
+        @apply text-camel-strong underline decoration-camel/40 underline-offset-4;
+    }
+
+    .prose-luxe ul {
+        @apply mb-6 list-disc pl-6;
+    }
+
+    .prose-luxe ol {
+        @apply mb-6 list-decimal pl-6;
+    }
+
+    .prose-luxe blockquote {
+        @apply my-8 border-l-2 border-camel pl-6 italic text-muted;
+    }
+
+    /* Illuminated-manuscript drop cap */
+    .prose-luxe > p:first-of-type::first-letter {
+        @apply float-left mt-1 mr-3 font-display text-7xl leading-[0.8] text-crimson;
     }
 }
 
@@ -52,7 +200,7 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],
@@ -61,6 +209,58 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
 
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */
+/* Knowledge graph — the container gets its height from utilities (h-[...]); the SVG fills it absolutely. */
+@layer components {
+    .af-graph {
+        @apply relative w-full cursor-grab overflow-hidden bg-surface select-none;
+    }
+}
+
+.af-graph > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* Vertical swipes on touch screens keep scrolling the page. */
+    touch-action: pan-y;
+}
+
+.af-graph:fullscreen {
+    width: 100vw;
+    height: 100vh;
+}
+
+.af-graph:active {
+    cursor: grabbing;
+}
+
+.af-graph text {
+    font-family: var(--font-sans);
+    fill: var(--af-ink);
+    pointer-events: none;
+}
+
+.af-graph .af-link {
+    stroke: var(--af-line);
+    stroke-width: 1;
+}
+
+.af-graph .af-node circle {
+    stroke: var(--af-surface);
+    stroke-width: 1.5;
+    transition: r 0.3s ease;
+    cursor: pointer;
+}
+
+.af-graph .af-node.is-dim {
+    opacity: 0.15;
+}
+
+.af-graph .af-link.is-dim {
+    opacity: 0.08;
+}
+
+.af-graph .af-link.is-active {
+    stroke: var(--af-accent);
+}

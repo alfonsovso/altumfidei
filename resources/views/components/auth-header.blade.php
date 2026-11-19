@@ -4,6 +4,6 @@
 ])
 
 <div class="flex w-full flex-col text-center">
-    <flux:heading size="xl" level="1">{{ $title }}</flux:heading>
-    <flux:subheading>{{ $description }}</flux:subheading>
+    <h1 class="font-display text-2xl tracking-[0.06em] text-ink">{{ $title }}</h1>
+    <p class="mt-3 text-sm font-light text-muted">{{ $description }}</p>
 </div>

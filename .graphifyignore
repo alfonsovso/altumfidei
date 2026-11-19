@@ -1,0 +1,49 @@
+# Graphify: indexar solo el código propio de la aplicación.
+
+# Dependencias y builds
+vendor/
+node_modules/
+public/
+bootstrap/cache/
+storage/
+
+# Salidas y metadatos
+graphify-out/
+.git/
+.idea/
+.vscode/
+.claude/
+.agents/
+.cursor/
+.junie/
+.phpunit.cache/
+
+# Archivos generados / lock / binarios
+composer.lock
+package-lock.json
+*.sqlite
+*.log
+*.map
+*.min.js
+*.min.css
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+*.woff
+*.woff2
+
+# Configuración de framework sin lógica de dominio
+config/
+phpunit.xml
+phpstan.neon
+pint.json
+.env*
+.editorconfig
+.gitattributes
+.gitignore
+
+# Vistas vendor publicadas del starter kit (iconos flux)
+resources/views/flux/

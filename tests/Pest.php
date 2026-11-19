@@ -1,6 +1,9 @@
 <?php
 
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 /*
@@ -44,7 +47,22 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Seed the four roles and their Shield permissions.
+ */
+function seedRoles(): void
 {
-    // ..
+    test()->seed(RolesAndPermissionsSeeder::class);
+}
+
+/**
+ * Create a verified user with the given role (roles are seeded on demand).
+ */
+function userWithRole(string $role, array $attributes = []): User
+{
+    if (! Role::query()->where('name', $role)->exists()) {
+        seedRoles();
+    }
+
+    return tap(User::factory()->create($attributes))->assignRole($role);
 }

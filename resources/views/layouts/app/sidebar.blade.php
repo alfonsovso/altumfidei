@@ -3,8 +3,8 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+    <body class="min-h-screen bg-paper font-sans text-ink">
+        <flux:sidebar sticky collapsible="mobile" class="border-e border-line bg-surface">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
@@ -15,18 +15,29 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="globe-alt" :href="route('home')">
+                        {{ ui('nav.visit_site') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
             <flux:spacer />
 
             <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
+                <flux:sidebar.item icon="map" :href="route('stages.index')">
+                    {{ ui('nav.route') }}
                 </flux:sidebar.item>
 
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
+                <flux:sidebar.item icon="sparkles" :href="route('saints.index')">
+                    {{ ui('nav.saints') }}
+                </flux:sidebar.item>
+
+                <flux:sidebar.item icon="share" :href="route('graph.index')">
+                    {{ ui('nav.graph') }}
+                </flux:sidebar.item>
+
+                <flux:sidebar.item icon="language" :href="route('locale.switch', app()->getLocale() === 'es' ? 'en' : 'es')">
+                    {{ app()->getLocale() === 'es' ? 'English' : 'Español' }}
                 </flux:sidebar.item>
             </flux:sidebar.nav>
 

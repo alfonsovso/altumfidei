@@ -13,8 +13,16 @@ export default defineConfig({
             ],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                bunny('Cormorant Garamond', {
+                    weights: [300, 400, 500, 600],
+                    styles: ['normal', 'italic'],
+                }),
+                bunny('Cinzel', {
                     weights: [400, 500, 600],
+                }),
+                bunny('EB Garamond', {
+                    weights: [400, 500],
+                    styles: ['normal', 'italic'],
                 }),
             ],
         }),

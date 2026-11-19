@@ -91,7 +91,8 @@ test('user can delete their account', function () {
         ->assertHasNoErrors()
         ->assertRedirect('/');
 
-    expect($user->fresh())->toBeNull();
+    // Accounts go to the trash (soft delete) and can be restored from the panel.
+    $this->assertSoftDeleted($user);
     expect(auth()->check())->toBeFalse();
 });
 

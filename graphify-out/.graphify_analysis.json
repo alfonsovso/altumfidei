@@ -1,0 +1,711 @@
+{
+  "communities": {
+    "0": [
+      "app_models_user",
+      "app_models_user_user",
+      "app_models_user_user_casts",
+      "app_models_user_user_initials",
+      "config_auth",
+      "config_fortify",
+      "database_seeders_databaseseeder",
+      "database_seeders_databaseseeder_databaseseeder",
+      "database_seeders_databaseseeder_databaseseeder_run",
+      "illuminate_auth_events_verified",
+      "illuminate_auth_notifications_resetpassword",
+      "illuminate_contracts_auth_mustverifyemail",
+      "illuminate_database_console_seeds_withoutmodelevents",
+      "illuminate_database_eloquent_attributes_fillable",
+      "illuminate_database_eloquent_attributes_hidden",
+      "illuminate_database_eloquent_factories_hasfactory",
+      "illuminate_database_seeder",
+      "illuminate_foundation_auth_user",
+      "illuminate_notifications_notifiable",
+      "illuminate_support_carbon",
+      "illuminate_support_facades_event",
+      "illuminate_support_facades_hash",
+      "illuminate_support_facades_notification",
+      "illuminate_support_facades_url",
+      "laravel_fortify_contracts_passkeyuser",
+      "laravel_fortify_features",
+      "laravel_fortify_passkeyauthenticatable",
+      "laravel_fortify_twofactorauthenticatable",
+      "livewire_livewire",
+      "spatie_permission_traits_hasroles",
+      "tests_feature_auth_authenticationtest",
+      "tests_feature_auth_emailverificationtest",
+      "tests_feature_auth_passwordconfirmationtest",
+      "tests_feature_auth_passwordresettest",
+      "tests_feature_auth_registrationtest",
+      "tests_feature_auth_twofactorchallengetest",
+      "tests_feature_dashboardtest",
+      "tests_feature_settings_profileupdatetest",
+      "tests_feature_settings_securitytest"
+    ],
+    "1": [
+      "composer_scripts",
+      "composer_scripts_ci_check",
+      "composer_scripts_dev",
+      "composer_scripts_lint",
+      "composer_scripts_lint_check",
+      "composer_scripts_post_autoload_dump",
+      "composer_scripts_post_create_project_cmd",
+      "composer_scripts_post_root_package_install",
+      "composer_scripts_post_update_cmd",
+      "composer_scripts_pre_package_uninstall",
+      "composer_scripts_setup",
+      "composer_scripts_test",
+      "composer_scripts_types_check",
+      "ref_composer_config_disableprocesstimeout",
+      "ref_composer_install",
+      "ref_illuminate_foundation_composerscripts_postautoloaddump",
+      "ref_illuminate_foundation_composerscripts_prepackageuninstall",
+      "ref_lint_check",
+      "ref_npm_install",
+      "ref_npm_run_build",
+      "ref_php_artisan_config_clear_ansi",
+      "ref_php_artisan_dev",
+      "ref_php_artisan_filament_upgrade",
+      "ref_php_artisan_key_generate",
+      "ref_php_artisan_key_generate_ansi",
+      "ref_php_artisan_migrate_force",
+      "ref_php_artisan_migrate_graceful_ansi",
+      "ref_php_artisan_package_discover_ansi",
+      "ref_php_artisan_test",
+      "ref_php_artisan_vendor_publish_tag_laravel_assets_ansi_force",
+      "ref_php_r_file_exists_database_database_sqlite_touch_database_database_sqlite",
+      "ref_php_r_file_exists_env_copy_env_example_env",
+      "ref_phpstan_analyse",
+      "ref_pint_parallel",
+      "ref_pint_parallel_test",
+      "ref_test",
+      "ref_types_check"
+    ],
+    "2": [
+      "composer",
+      "composer_autoload",
+      "composer_autoload_dev",
+      "composer_autoload_dev_psr_4",
+      "composer_autoload_psr_4",
+      "composer_description",
+      "composer_extra",
+      "composer_extra_laravel",
+      "composer_installer_post_create_project",
+      "composer_keywords",
+      "composer_laravel_dont_discover",
+      "composer_laravel_installer",
+      "composer_license",
+      "composer_minimum_stability",
+      "composer_name",
+      "composer_prefer_stable",
+      "composer_psr_4_app",
+      "composer_psr_4_database_factories",
+      "composer_psr_4_database_seeders",
+      "composer_psr_4_tests",
+      "composer_require",
+      "composer_require_bezhansalleh_filament_shield",
+      "composer_require_filament_filament",
+      "composer_require_laravel_chisel",
+      "composer_require_laravel_fortify",
+      "composer_require_laravel_framework",
+      "composer_require_laravel_tinker",
+      "composer_require_livewire_blaze",
+      "composer_require_livewire_flux",
+      "composer_require_livewire_livewire",
+      "composer_require_php",
+      "composer_schema",
+      "composer_type",
+      "ref_framework",
+      "ref_laravel"
+    ],
+    "3": [
+      "app_actions_fortify_createnewuser",
+      "app_actions_fortify_createnewuser_createnewuser",
+      "app_actions_fortify_createnewuser_createnewuser_create",
+      "app_actions_fortify_resetuserpassword",
+      "app_actions_fortify_resetuserpassword_resetuserpassword",
+      "app_actions_fortify_resetuserpassword_resetuserpassword_reset",
+      "app_concerns_passwordvalidationrules",
+      "app_concerns_passwordvalidationrules_passwordvalidationrules",
+      "app_concerns_passwordvalidationrules_passwordvalidationrules_currentpasswordrules",
+      "app_concerns_passwordvalidationrules_passwordvalidationrules_passwordrules",
+      "app_concerns_profilevalidationrules",
+      "app_concerns_profilevalidationrules_profilevalidationrules",
+      "app_concerns_profilevalidationrules_profilevalidationrules_emailrules",
+      "app_concerns_profilevalidationrules_profilevalidationrules_namerules",
+      "app_concerns_profilevalidationrules_profilevalidationrules_profilerules",
+      "illuminate_contracts_validation_validationrule",
+      "illuminate_support_facades_validator",
+      "illuminate_validation_rule",
+      "illuminate_validation_rules_password",
+      "illuminate_validation_rules_unique",
+      "laravel_fortify_contracts_createsnewusers",
+      "laravel_fortify_contracts_resetsuserpasswords"
+    ],
+    "4": [
+      "app_providers_appserviceprovider",
+      "app_providers_appserviceprovider_appserviceprovider",
+      "app_providers_appserviceprovider_appserviceprovider_boot",
+      "app_providers_appserviceprovider_appserviceprovider_configuredefaults",
+      "app_providers_appserviceprovider_appserviceprovider_register",
+      "app_providers_fortifyserviceprovider",
+      "app_providers_fortifyserviceprovider_fortifyserviceprovider",
+      "app_providers_fortifyserviceprovider_fortifyserviceprovider_boot",
+      "app_providers_fortifyserviceprovider_fortifyserviceprovider_configureactions",
+      "app_providers_fortifyserviceprovider_fortifyserviceprovider_configurepasswordconfirmation",
+      "app_providers_fortifyserviceprovider_fortifyserviceprovider_configureratelimiting",
+      "app_providers_fortifyserviceprovider_fortifyserviceprovider_configureviews",
+      "app_providers_fortifyserviceprovider_fortifyserviceprovider_register",
+      "carbon_carbonimmutable",
+      "illuminate_auth_middleware_requirepassword",
+      "illuminate_cache_ratelimiting_limit",
+      "illuminate_support_facades_date",
+      "illuminate_support_facades_db",
+      "illuminate_support_facades_ratelimiter",
+      "illuminate_support_serviceprovider",
+      "laravel_fortify_fortify"
+    ],
+    "5": [
+      "app_providers_filament_adminpanelprovider",
+      "app_providers_filament_adminpanelprovider_adminpanelprovider",
+      "app_providers_filament_adminpanelprovider_adminpanelprovider_panel",
+      "bezhansalleh_filamentshield_resources_roles_roleresource",
+      "config_filament_shield",
+      "filament_http_middleware_authenticate",
+      "filament_http_middleware_authenticatesession",
+      "filament_http_middleware_disablebladeiconcomponents",
+      "filament_http_middleware_dispatchservingfilamentevent",
+      "filament_pages_dashboard",
+      "filament_panel",
+      "filament_panelprovider",
+      "filament_support_colors_color",
+      "filament_widgets_accountwidget",
+      "filament_widgets_filamentinfowidget",
+      "illuminate_cookie_middleware_addqueuedcookiestoresponse",
+      "illuminate_cookie_middleware_encryptcookies",
+      "illuminate_foundation_http_middleware_preventrequestforgery",
+      "illuminate_routing_middleware_substitutebindings",
+      "illuminate_session_middleware_startsession",
+      "illuminate_view_middleware_shareerrorsfromsession"
+    ],
+    "6": [
+      "database_migrations_0001_01_01_000000_create_users_table",
+      "database_migrations_0001_01_01_000000_create_users_table_down",
+      "database_migrations_0001_01_01_000000_create_users_table_up",
+      "database_migrations_0001_01_01_000001_create_cache_table",
+      "database_migrations_0001_01_01_000001_create_cache_table_down",
+      "database_migrations_0001_01_01_000001_create_cache_table_up",
+      "database_migrations_0001_01_01_000002_create_jobs_table",
+      "database_migrations_0001_01_01_000002_create_jobs_table_down",
+      "database_migrations_0001_01_01_000002_create_jobs_table_up",
+      "database_migrations_2024_01_01_000000_create_passkeys_table",
+      "database_migrations_2024_01_01_000000_create_passkeys_table_down",
+      "database_migrations_2024_01_01_000000_create_passkeys_table_up",
+      "database_migrations_2025_08_14_170933_add_two_factor_columns_to_users_table",
+      "database_migrations_2025_08_14_170933_add_two_factor_columns_to_users_table_down",
+      "database_migrations_2025_08_14_170933_add_two_factor_columns_to_users_table_up",
+      "database_migrations_2026_11_18_233623_create_permission_tables",
+      "database_migrations_2026_11_18_233623_create_permission_tables_down",
+      "database_migrations_2026_11_18_233623_create_permission_tables_up",
+      "illuminate_database_migrations_migration",
+      "illuminate_database_schema_blueprint",
+      "illuminate_support_facades_schema"
+    ],
+    "7": [
+      "laravel_multiplex",
+      "lightningcss_linux_x64_gnu",
+      "package",
+      "package_optionaldependencies",
+      "package_optionaldependencies_laravel_multiplex",
+      "package_optionaldependencies_lightningcss_linux_x64_gnu",
+      "package_optionaldependencies_rollup_rollup_linux_x64_gnu",
+      "package_optionaldependencies_tailwindcss_oxide_linux_x64_gnu",
+      "package_overrides",
+      "package_overrides_vite",
+      "package_private",
+      "package_schema",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_type",
+      "rollup_rollup_linux_x64_gnu",
+      "tailwindcss_oxide_linux_x64_gnu"
+    ],
+    "8": [
+      "concurrently",
+      "laravel_passkeys",
+      "laravel_vite_plugin",
+      "package_dependencies",
+      "package_dependencies_concurrently",
+      "package_dependencies_laravel_passkeys",
+      "package_dependencies_laravel_vite_plugin",
+      "package_dependencies_tailwindcss",
+      "package_dependencies_tailwindcss_vite",
+      "package_dependencies_vite",
+      "package_dependencies_vite_plus",
+      "tailwindcss",
+      "tailwindcss_vite",
+      "vite",
+      "vite_plus"
+    ],
+    "9": [
+      "config_cache",
+      "config_database",
+      "config_session",
+      "database_factories_userfactory",
+      "database_factories_userfactory_userfactory",
+      "database_factories_userfactory_userfactory_definition",
+      "database_factories_userfactory_userfactory_unverified",
+      "database_factories_userfactory_userfactory_withtwofactor",
+      "illuminate_database_eloquent_factories_factory",
+      "illuminate_support_str",
+      "pdo_mysql",
+      "static"
+    ],
+    "10": [
+      "composer_require_dev",
+      "composer_require_dev_fakerphp_faker",
+      "composer_require_dev_larastan_larastan",
+      "composer_require_dev_laravel_pail",
+      "composer_require_dev_laravel_pao",
+      "composer_require_dev_laravel_pint",
+      "composer_require_dev_laravel_sail",
+      "composer_require_dev_mockery_mockery",
+      "composer_require_dev_nunomaduro_collision",
+      "composer_require_dev_pestphp_pest",
+      "composer_require_dev_pestphp_pest_plugin_laravel"
+    ],
+    "11": [
+      "closedeletemodal",
+      "confirmdelete_passkey",
+      "deletepasskey",
+      "disable",
+      "dispatch",
+      "resources_views_pages_settings_security_blade",
+      "resources_views_pages_settings_security_blade_php_pages",
+      "resources_views_pages_settings_security_blade_php_partials_settings_heading"
+    ],
+    "12": [
+      "app_livewire_actions_logout",
+      "app_livewire_actions_logout_logout",
+      "app_livewire_actions_logout_logout_invoke",
+      "illuminate_http_redirectresponse",
+      "illuminate_support_facades_auth",
+      "illuminate_support_facades_session",
+      "livewire_features_supportredirects_redirector"
+    ],
+    "13": [
+      "composer_allow_plugins_pestphp_pest_plugin",
+      "composer_allow_plugins_php_http_discovery",
+      "composer_config",
+      "composer_config_allow_plugins",
+      "composer_config_optimize_autoloader",
+      "composer_config_preferred_install",
+      "composer_config_sort_packages"
+    ],
+    "14": [
+      "illuminate_foundation_testing_refreshdatabase",
+      "illuminate_foundation_testing_testcase",
+      "tests_pest",
+      "tests_pest_something",
+      "tests_testcase",
+      "tests_testcase_testcase",
+      "tests_testcase_testcase_skipunlessfortifyhas"
+    ],
+    "15": [
+      "bootstrap_app",
+      "illuminate_foundation_application",
+      "illuminate_foundation_configuration_exceptions",
+      "illuminate_foundation_configuration_middleware",
+      "illuminate_http_request",
+      "public_index"
+    ],
+    "16": [
+      "config_logging",
+      "monolog_handler_nullhandler",
+      "monolog_handler_streamhandler",
+      "monolog_handler_syslogudphandler",
+      "monolog_processor_psrlogmessageprocessor"
+    ],
+    "17": [
+      "config_permission",
+      "spatie_permission_defaultteamresolver",
+      "spatie_permission_models_permission",
+      "spatie_permission_models_role"
+    ],
+    "18": [
+      "confirmtwofactor",
+      "resetverification",
+      "resources_views_pages_settings_two_factor_setup_modal_blade",
+      "showverificationifnecessary"
+    ],
+    "19": [
+      "illuminate_foundation_inspiring",
+      "illuminate_support_facades_artisan",
+      "routes_console"
+    ],
+    "20": [
+      "illuminate_support_facades_route",
+      "routes_settings",
+      "routes_web"
+    ],
+    "21": [
+      "regeneraterecoverycodes",
+      "resources_views_pages_settings_two_factor_recovery_codes_blade",
+      "viewrecoverycodes"
+    ],
+    "22": [
+      "resources_views_pages_settings_profile_blade",
+      "resources_views_pages_settings_profile_blade_php_pages",
+      "resources_views_pages_settings_profile_blade_php_partials_settings_heading"
+    ],
+    "23": [
+      "app_http_controllers_controller",
+      "app_http_controllers_controller_controller"
+    ],
+    "24": [
+      "resources_views_layouts_app_header_blade",
+      "resources_views_layouts_app_header_blade_php_partials_head"
+    ],
+    "25": [
+      "resources_views_layouts_app_sidebar_blade",
+      "resources_views_layouts_app_sidebar_blade_php_partials_head"
+    ],
+    "26": [
+      "resources_views_layouts_auth_card_blade",
+      "resources_views_layouts_auth_card_blade_php_partials_head"
+    ],
+    "27": [
+      "resources_views_layouts_auth_simple_blade",
+      "resources_views_layouts_auth_simple_blade_php_partials_head"
+    ],
+    "28": [
+      "resources_views_layouts_auth_split_blade",
+      "resources_views_layouts_auth_split_blade_php_partials_head"
+    ],
+    "29": [
+      "resources_views_pages_settings_appearance_blade",
+      "resources_views_pages_settings_appearance_blade_php_partials_settings_heading"
+    ],
+    "30": [
+      "resources_views_pages_settings_delete_user_form_blade",
+      "resources_views_pages_settings_delete_user_form_blade_php_pages"
+    ],
+    "31": [
+      "artisan"
+    ],
+    "32": [
+      "bootstrap_providers"
+    ],
+    "33": [
+      "config_app"
+    ],
+    "34": [
+      "config_filesystems"
+    ],
+    "35": [
+      "config_mail"
+    ],
+    "36": [
+      "config_queue"
+    ],
+    "37": [
+      "config_services"
+    ],
+    "38": [
+      "resources_js_app"
+    ],
+    "39": [
+      "resources_js_passkeys"
+    ],
+    "40": [
+      "resources_views_components_app_logo_blade"
+    ],
+    "41": [
+      "resources_views_components_app_logo_icon_blade"
+    ],
+    "42": [
+      "resources_views_components_auth_header_blade"
+    ],
+    "43": [
+      "resources_views_components_auth_session_status_blade"
+    ],
+    "44": [
+      "resources_views_components_desktop_user_menu_blade"
+    ],
+    "45": [
+      "resources_views_components_passkey_registration_blade"
+    ],
+    "46": [
+      "resources_views_components_passkey_verify_blade"
+    ],
+    "47": [
+      "resources_views_components_placeholder_pattern_blade"
+    ],
+    "48": [
+      "resources_views_dashboard_blade"
+    ],
+    "49": [
+      "resources_views_flux_icon_book_open_text_blade"
+    ],
+    "50": [
+      "resources_views_flux_icon_chevrons_up_down_blade"
+    ],
+    "51": [
+      "resources_views_flux_icon_folder_git_2_blade"
+    ],
+    "52": [
+      "resources_views_flux_icon_layout_grid_blade"
+    ],
+    "53": [
+      "resources_views_flux_navlist_group_blade"
+    ],
+    "54": [
+      "resources_views_layouts_app_blade"
+    ],
+    "55": [
+      "resources_views_layouts_auth_blade"
+    ],
+    "56": [
+      "resources_views_pages_auth_confirm_password_blade"
+    ],
+    "57": [
+      "resources_views_pages_auth_forgot_password_blade"
+    ],
+    "58": [
+      "resources_views_pages_auth_login_blade"
+    ],
+    "59": [
+      "resources_views_pages_auth_register_blade"
+    ],
+    "60": [
+      "resources_views_pages_auth_reset_password_blade"
+    ],
+    "61": [
+      "resources_views_pages_auth_two_factor_challenge_blade"
+    ],
+    "62": [
+      "resources_views_pages_auth_verify_email_blade"
+    ],
+    "63": [
+      "resources_views_pages_settings_delete_user_modal_blade"
+    ],
+    "64": [
+      "resources_views_pages_settings_layout_blade"
+    ],
+    "65": [
+      "resources_views_partials_head_blade"
+    ],
+    "66": [
+      "resources_views_partials_settings_heading_blade"
+    ],
+    "67": [
+      "resources_views_welcome_blade"
+    ],
+    "68": [
+      "tests_feature_exampletest"
+    ],
+    "69": [
+      "tests_unit_exampletest"
+    ],
+    "70": [
+      "vite_config"
+    ]
+  },
+  "cohesion": {
+    "0": 0.07152496626180836,
+    "1": 0.057057057057057055,
+    "2": 0.05714285714285714,
+    "3": 0.12987012987012986,
+    "4": 0.12857142857142856,
+    "5": 0.11428571428571428,
+    "6": 0.14285714285714285,
+    "7": 0.1111111111111111,
+    "8": 0.13333333333333333,
+    "9": 0.21212121212121213,
+    "10": 0.18181818181818182,
+    "11": 0.25,
+    "12": 0.38095238095238093,
+    "13": 0.2857142857142857,
+    "14": 0.2857142857142857,
+    "15": 0.4,
+    "16": 0.4,
+    "17": 0.5,
+    "18": 0.5,
+    "19": 0.6666666666666666,
+    "20": 0.6666666666666666,
+    "21": 0.6666666666666666,
+    "22": 0.6666666666666666,
+    "23": 1.0,
+    "24": 1.0,
+    "25": 1.0,
+    "26": 1.0,
+    "27": 1.0,
+    "28": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0,
+    "33": 1.0,
+    "34": 1.0,
+    "35": 1.0,
+    "36": 1.0,
+    "37": 1.0,
+    "38": 1.0,
+    "39": 1.0,
+    "40": 1.0,
+    "41": 1.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0,
+    "45": 1.0,
+    "46": 1.0,
+    "47": 1.0,
+    "48": 1.0,
+    "49": 1.0,
+    "50": 1.0,
+    "51": 1.0,
+    "52": 1.0,
+    "53": 1.0,
+    "54": 1.0,
+    "55": 1.0,
+    "56": 1.0,
+    "57": 1.0,
+    "58": 1.0,
+    "59": 1.0,
+    "60": 1.0,
+    "61": 1.0,
+    "62": 1.0,
+    "63": 1.0,
+    "64": 1.0,
+    "65": 1.0,
+    "66": 1.0,
+    "67": 1.0,
+    "68": 1.0,
+    "69": 1.0,
+    "70": 1.0
+  },
+  "gods": [
+    {
+      "id": "app_models_user_user",
+      "label": "User",
+      "degree": 28
+    },
+    {
+      "id": "composer_scripts",
+      "label": "scripts",
+      "degree": 13
+    },
+    {
+      "id": "composer_require_dev",
+      "label": "require-dev",
+      "degree": 11
+    },
+    {
+      "id": "composer_require",
+      "label": "require",
+      "degree": 11
+    },
+    {
+      "id": "app_providers_fortifyserviceprovider_fortifyserviceprovider",
+      "label": "FortifyServiceProvider",
+      "degree": 8
+    },
+    {
+      "id": "app_concerns_passwordvalidationrules_passwordvalidationrules",
+      "label": "PasswordValidationRules",
+      "degree": 7
+    },
+    {
+      "id": "composer_scripts_setup",
+      "label": "setup",
+      "degree": 7
+    },
+    {
+      "id": "app_actions_fortify_createnewuser_createnewuser",
+      "label": "CreateNewUser",
+      "degree": 6
+    },
+    {
+      "id": "app_concerns_profilevalidationrules_profilevalidationrules",
+      "label": "ProfileValidationRules",
+      "degree": 6
+    },
+    {
+      "id": "database_factories_userfactory_userfactory",
+      "label": "UserFactory",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "CreateNewUser",
+      "target": "PasswordValidationRules",
+      "source_files": [
+        "app/Actions/Fortify/CreateNewUser.php",
+        "app/Concerns/PasswordValidationRules.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "mixes_in",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "CreateNewUser",
+      "target": "ProfileValidationRules",
+      "source_files": [
+        "app/Actions/Fortify/CreateNewUser.php",
+        "app/Concerns/ProfileValidationRules.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "mixes_in",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "ResetUserPassword",
+      "target": "PasswordValidationRules",
+      "source_files": [
+        "app/Actions/Fortify/ResetUserPassword.php",
+        "app/Concerns/PasswordValidationRules.php"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "mixes_in",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `User` connect `User` to `UserFactory`, `PasswordValidationRules`?",
+      "why": "High betweenness centrality (0.042) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `scripts` connect `scripts` to `composer.json`?",
+      "why": "High betweenness centrality (0.037) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `require-dev` connect `require-dev` to `composer.json`?",
+      "why": "High betweenness centrality (0.012) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Controller`, `composer install`, `Illuminate\\\\Foundation\\\\ComposerScripts::postAutoloadDump` to the rest of the system?",
+      "why": "101 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `User` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07152496626180836 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `scripts` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.057057057057057055 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `composer.json` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected."
+    }
+  ]
+}
