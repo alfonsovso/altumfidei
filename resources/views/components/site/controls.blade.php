@@ -1,5 +1,6 @@
 {{-- Language switch + light/dark toggle --}}
 <div {{ $attributes->class(['flex items-center gap-5']) }}>
+    @if (\App\Support\Locales::hasChoice())
     <div class="flex items-center gap-2 font-sans text-[0.65rem] uppercase tracking-[0.2em]" aria-label="{{ ui('nav.language') }}">
         @foreach (\App\Support\Locales::supported() as $locale)
             @if (! $loop->first)<span class="text-line">/</span>@endif
@@ -8,6 +9,7 @@
                @class(['transition-colors', 'text-ink' => app()->getLocale() === $locale, 'text-muted hover:text-ink' => app()->getLocale() !== $locale])>{{ $locale }}</a>
         @endforeach
     </div>
+    @endif
 
     <button type="button" data-theme-toggle class="text-muted transition-colors hover:text-ink" aria-label="{{ ui('nav.theme') }}" title="{{ ui('nav.theme') }}">
         <svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>

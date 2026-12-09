@@ -33,6 +33,18 @@ class SaintForm
                             ->label(__('admin.fields.feast_day'))
                             ->placeholder(__('admin.saints.feast_placeholder'))
                             ->maxLength(255),
+                        Select::make('feast_month')
+                            ->label(__('admin.fields.feast_month'))
+                            ->options(fn (): array => collect(range(1, 12))->mapWithKeys(
+                                fn (int $month): array => [$month => ucfirst(now()->setDate(2024, $month, 1)->translatedFormat('F'))],
+                            )->all())
+                            ->requiredWith('feast_day_number'),
+                        TextInput::make('feast_day_number')
+                            ->label(__('admin.fields.feast_day_number'))
+                            ->numeric()
+                            ->minValue(1)
+                            ->maxValue(31)
+                            ->requiredWith('feast_month'),
                         TextInput::make('lifespan')
                             ->label(__('admin.fields.lifespan'))
                             ->placeholder('354 – 430')

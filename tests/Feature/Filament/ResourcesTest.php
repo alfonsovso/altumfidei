@@ -54,7 +54,8 @@ test('the dashboard renders in both languages', function (string $locale) {
         ->withSession(['locale' => $locale])
         ->get('/admin')
         ->assertOk()
-        ->assertSee($locale === 'es' ? 'Contenido formativo' : 'Formation content');
+        ->assertSee($locale === 'es' ? 'Contenido formativo' : 'Formation content')
+        ->assertSee($locale === 'es' ? 'Diario y estudio' : 'Journal &amp; study', escape: false);
 })->with(['es', 'en']);
 
 test('the panel navigation links back to the public website', function (string $locale, string $label) {

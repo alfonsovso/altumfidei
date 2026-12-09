@@ -2,8 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\Lesson;
+use App\Models\Question;
+use App\Models\Reflection;
 use App\Policies\RolePolicy;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -29,6 +33,13 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
 
         Gate::policy(Role::class, RolePolicy::class);
+
+        // Short, stable aliases for the things the community can comment on and rate.
+        Relation::morphMap([
+            Reflection::communityAlias() => Reflection::class,
+            Question::communityAlias() => Question::class,
+            Lesson::communityAlias() => Lesson::class,
+        ]);
     }
 
     /**

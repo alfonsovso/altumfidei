@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>
-    {{ filled($title ?? null) ? $title.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
+    {{ filled($title ?? null) ? $title.' · '.config('app.name', 'Altum Fidei') : config('app.name', 'Altum Fidei') }}
 </title>
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

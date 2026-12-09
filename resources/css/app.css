@@ -2,6 +2,7 @@
 @import '../../vendor/livewire/flux/dist/flux.css';
 
 @source '../views';
+@source '../js';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
@@ -263,4 +264,245 @@ select:focus[data-flux-control] {
 
 .af-graph .af-link.is-active {
     stroke: var(--af-accent);
+}
+
+/* Interactive devotions: rosary, sign of the cross and the Mass map. */
+@layer components {
+    .seg-btn {
+        @apply border border-line bg-surface px-3 py-2 font-display text-[0.62rem] uppercase tracking-[0.18em] text-muted transition-colors hover:border-camel hover:text-ink;
+    }
+    .seg-btn[aria-pressed='true'] {
+        @apply border-camel-strong bg-camel-strong text-surface;
+    }
+    /* Buttons laid over a 3D stage (light on dark, legible over any part of the scene). */
+    .stage-btn {
+        @apply border border-white/30 bg-black/40 whitespace-nowrap px-2 py-1.5 font-display text-[0.625rem] uppercase tracking-[0.14em] sm:px-3 sm:py-2 sm:text-[0.6rem] sm:tracking-[0.18em] text-white/90 backdrop-blur-sm transition-colors hover:border-camel hover:text-white focus-visible:outline-2 focus-visible:outline-camel;
+    }
+    .stage-btn[aria-pressed='true'] {
+        @apply border-camel text-white;
+    }
+    .chip {
+        @apply inline-flex items-center gap-1.5 border border-line bg-sand/50 px-2.5 py-1 font-serif text-sm text-ink transition-colors hover:border-camel;
+    }
+    /* A cited source that opens the document itself. */
+    .ref-link {
+        @apply underline decoration-camel/40 underline-offset-[3px] transition-colors hover:text-ink hover:decoration-camel;
+    }
+    .devotion-label {
+        @apply font-display text-[0.6rem] uppercase tracking-[0.22em] text-camel-strong;
+    }
+    .prayer-text {
+        @apply whitespace-pre-line font-serif text-lg leading-relaxed;
+    }
+}
+
+/* The plan of the church on the page of the Mass: places light up, routes march. */
+.mass-map [data-place] {
+    cursor: pointer;
+    outline: none;
+    transition: fill 0.4s, stroke 0.4s, opacity 0.4s;
+}
+
+.mass-map [data-place]:hover > .shape,
+.mass-map [data-place]:focus-visible > .shape {
+    stroke: var(--af-accent);
+}
+
+.mass-map [data-place].is-active > .shape {
+    fill: color-mix(in oklab, var(--af-accent) 38%, transparent);
+    stroke: var(--af-accent);
+    animation: af-pulse 1.8s ease-in-out infinite;
+}
+
+.mass-map [data-place='nave'].is-active > .shape {
+    fill: color-mix(in oklab, var(--af-accent) 12%, transparent);
+}
+
+.mass-map .route {
+    stroke-dasharray: 6 6;
+    animation: af-dash 0.9s linear infinite;
+}
+
+.mass-map .label {
+    paint-order: stroke;
+    stroke: var(--af-surface);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.mass-map .mass-flame,
+.mass-map .mass-lamp {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: af-flicker 2.6s ease-in-out infinite;
+}
+
+.mass-map .mass-flame + .mass-flame {
+    animation-delay: -1.3s;
+}
+
+.mass-map .mass-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: af-halo 2.4s ease-in-out infinite;
+}
+
+/* The people of the Mass, seen from above. */
+.mass-map .mass-person {
+    cursor: pointer;
+}
+
+.mass-map .mass-person .ring {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 1.2;
+}
+
+.mass-map .mass-person:hover .ring {
+    stroke: color-mix(in oklab, var(--af-accent) 60%, transparent);
+}
+
+.mass-map .mass-person.is-who .ring {
+    fill: color-mix(in oklab, var(--af-accent) 14%, transparent);
+    stroke: var(--af-accent);
+    stroke-dasharray: 3 2.4;
+    animation: af-dash 1.4s linear infinite;
+}
+
+.mass-map .mass-person.is-singing .head {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: af-sing 1.2s ease-in-out infinite;
+}
+
+.mass-map .mass-ring {
+    animation: af-flicker 0.6s ease-in-out infinite;
+}
+
+@keyframes af-sing {
+    50% {
+        transform: translateY(-0.5px) scale(1.04);
+    }
+}
+
+@keyframes af-flicker {
+    0%,
+    100% {
+        opacity: 0.85;
+        transform: scale(1);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+    70% {
+        opacity: 0.7;
+        transform: scale(0.94);
+    }
+}
+
+@keyframes af-halo {
+    50% {
+        opacity: 0.08;
+        transform: scale(1.35);
+    }
+}
+
+@keyframes af-pulse {
+    50% {
+        stroke-width: 3.5;
+    }
+}
+
+@keyframes af-dash {
+    to {
+        stroke-dashoffset: -12;
+    }
+}
+
+/* Sign of the cross: quiet breathing and the point being touched. */
+.cross-figure {
+    transform-origin: 200px 480px;
+    animation: af-breathe 5s ease-in-out infinite;
+}
+
+.cross-target .ring {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.cross-target.is-on .ring {
+    animation: af-ping 1.6s ease-out infinite;
+}
+
+@keyframes af-breathe {
+    50% {
+        transform: translateY(-1.5px) scale(1.004, 1.008);
+    }
+}
+
+@keyframes af-ping {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(3.4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cross-figure,
+    .cross-target.is-on .ring,
+    .mass-map .mass-flame,
+    .mass-map .mass-lamp,
+    .mass-map .mass-halo,
+    .mass-map .route,
+    .mass-map .mass-person .ring,
+    .mass-map .mass-person .head,
+    .mass-map .mass-ring,
+    .mass-map [data-place].is-active > .shape {
+        animation: none;
+    }
+}
+
+/* Partial navigation: a thin gilded bar while the next page or part is on its way. */
+.af-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--af-accent), var(--af-accent-strong));
+    box-shadow: 0 0 10px var(--af-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+}
+
+.af-progress.is-loading {
+    opacity: 1;
+    transform: scaleX(0.8);
+    transition: transform 8s cubic-bezier(0.1, 0.7, 0.2, 1), opacity 0.2s;
+}
+
+.af-progress.is-done {
+    transform: scaleX(1);
+    opacity: 0;
+    transition: transform 0.2s ease-out, opacity 0.3s 0.15s;
+}
+
+/* A form being sent in the background. */
+form[aria-busy='true'] {
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .af-progress.is-loading,
+    .af-progress.is-done {
+        transition: opacity 0.2s;
+    }
 }

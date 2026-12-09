@@ -16,6 +16,9 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             FormationSeeder::class,
             SiteContentSeeder::class,
+            StudySeeder::class,
+            SchoolSeeder::class,
+            WebContentSeeder::class,
         ]);
     }
 }

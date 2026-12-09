@@ -10,6 +10,9 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/passkeys.js',
+                'resources/js/rosary.js',
+                'resources/js/cross.js',
+                'resources/js/mass.js',
             ],
             refresh: true,
             fonts: [

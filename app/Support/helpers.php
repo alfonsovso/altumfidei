@@ -35,3 +35,16 @@ if (! function_exists('ui')) {
         return UiText::resolve($key, null, $replace);
     }
 }
+
+if (! function_exists('model_asset')) {
+    /**
+     * URL of a file in public/models with its modification time as version, so a re-exported
+     * model reaches visitors instead of the copy in their browser cache.
+     */
+    function model_asset(string $file): string
+    {
+        $path = public_path('models/'.$file);
+
+        return asset('models/'.$file).(is_file($path) ? '?v='.filemtime($path) : '');
+    }
+}

@@ -41,13 +41,30 @@ trait HasTranslations
 
         $locale ??= app()->getLocale();
 
-        foreach ([$locale, config('app.fallback_locale'), ...Locales::supported()] as $candidate) {
+        foreach ([$locale, Locales::PRIMARY, config('app.fallback_locale'), ...Locales::all()] as $candidate) {
             if (filled($values[$candidate] ?? null)) {
                 return $values[$candidate];
             }
         }
 
         return null;
+    }
+
+    /**
+     * Setting a translatable attribute keeps the locales that are not given, so saving a form
+     * while English is switched off never wipes the English texts.
+     */
+    public function setAttribute($key, $value)
+    {
+        if (is_array($value) && in_array($key, $this->getTranslatableAttributes(), true)) {
+            $current = $this->getAttribute($key);
+
+            if (is_array($current)) {
+                $value = array_replace($current, $value);
+            }
+        }
+
+        return parent::setAttribute($key, $value);
     }
 
     public function setTranslation(string $attribute, string $locale, ?string $value): static
@@ -69,7 +86,7 @@ trait HasTranslations
     public function scopeWhereTranslationLike($query, string $attribute, string $search)
     {
         return $query->where(function ($query) use ($attribute, $search) {
-            foreach (Locales::supported() as $locale) {
+            foreach (Locales::all() as $locale) {
                 $query->orWhere("{$attribute}->{$locale}", 'like', "%{$search}%");
             }
         });

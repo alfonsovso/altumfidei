@@ -7,6 +7,9 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Spanish first: the site is shown in Spanish unless the visitor picked another enabled language.
+ */
 class SetLocale
 {
     public const SESSION_KEY = 'locale';
@@ -15,11 +18,7 @@ class SetLocale
     {
         $locale = $request->hasSession() ? $request->session()->get(self::SESSION_KEY) : null;
 
-        if (! Locales::isSupported($locale)) {
-            $locale = $request->getPreferredLanguage(Locales::supported()) ?? config('app.locale');
-        }
-
-        app()->setLocale($locale);
+        app()->setLocale(Locales::isSupported($locale) ? $locale : Locales::PRIMARY);
 
         return $next($request);
     }

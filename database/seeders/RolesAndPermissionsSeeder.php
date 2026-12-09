@@ -24,7 +24,11 @@ class RolesAndPermissionsSeeder extends Seeder
         'Restore', 'ForceDelete', 'ForceDeleteAny', 'RestoreAny', 'Replicate', 'Reorder',
     ];
 
-    public const CONTENT_ENTITIES = ['Stage', 'Topic', 'KnowledgeNode', 'Saint', 'SiteSection', 'UiText'];
+    public const CONTENT_ENTITIES = [
+        'Stage', 'Topic', 'KnowledgeNode', 'Saint', 'SiteSection', 'UiText',
+        'Reflection', 'Question', 'GlossaryTerm', 'Prayer', 'LearningResource', 'ConscienceQuestion', 'Comment',
+        'Milestone', 'Course', 'Lesson', 'ChurchEntity', 'Pope', 'PapalDocument', 'PrayerIntention',
+    ];
 
     public const ENTITIES = [...self::CONTENT_ENTITIES, 'User', 'Role'];
 

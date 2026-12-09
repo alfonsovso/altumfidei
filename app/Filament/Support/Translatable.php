@@ -23,7 +23,7 @@ class Translatable
      */
     public static function tabs(Closure $fields): Tabs
     {
-        $primary = config('app.locale');
+        $primary = Locales::PRIMARY;
 
         return Tabs::make('translations')
             ->columnSpanFull()

@@ -72,8 +72,9 @@ class AdminPanelProvider extends PanelProvider
                 fn (string $locale): Action => Action::make('locale-'.$locale)
                     ->label(Locales::labels()[$locale])
                     ->icon(Heroicon::OutlinedLanguage)
-                    ->url(fn (): string => route('locale.switch', $locale)),
-                Locales::supported(),
+                    ->url(fn (): string => route('locale.switch', $locale))
+                    ->visible(fn (): bool => Locales::hasChoice() && Locales::isSupported($locale)),
+                Locales::all(),
             ))
             ->renderHook(
                 PanelsRenderHook::HEAD_END,

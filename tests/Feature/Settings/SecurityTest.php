@@ -21,7 +21,7 @@ test('security settings page can be rendered', function () {
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)
-        ->withSession(['auth.password_confirmed_at' => time()])
+        ->withSession(['auth.password_confirmed_at' => time(), 'locale' => 'en'])
         ->get(route('security.edit'));
 
     $response->assertOk();
@@ -47,7 +47,7 @@ test('security settings page renders without two factor when feature is disabled
     $user = User::factory()->create();
 
     $this->actingAs($user)
-        ->withSession(['auth.password_confirmed_at' => time()])
+        ->withSession(['auth.password_confirmed_at' => time(), 'locale' => 'en'])
         ->get(route('security.edit'))
         ->assertOk()
         ->assertSee('Update password')

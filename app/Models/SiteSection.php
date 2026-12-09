@@ -87,6 +87,12 @@ class SiteSection extends Model implements Translatable
             'route' => __('admin.pages.route'),
             'saints' => __('admin.pages.saints'),
             'graph' => __('admin.pages.graph'),
+            'about' => __('admin.pages.about'),
+            'journal' => __('admin.pages.journal'),
+            'library' => __('admin.pages.library'),
+            'community' => __('admin.pages.community'),
+            'school' => __('admin.pages.school'),
+            'prayer' => __('admin.pages.prayer'),
             'layout' => __('admin.pages.layout'),
         ];
     }
